@@ -1,0 +1,25 @@
+DOI CHIEU DE BAI 2 - LAB2WEBBANHANG
+
+Da cai dat noi dung chinh:
+2.1 Khoi tao ASP.NET Core MVC .NET 10, Program.cs, middleware pipeline va routing.
+2.2 Layout/Razor, Tag Helper va giao dien chung.
+2.3 Model, ViewModel, Repository Pattern, DI va CRUD san pham.
+2.4 Upload anh dai dien, IFormFile, kiem tra duoi file/dung luong/chu ky anh.
+
+Da cai dat them cac yeu cau tu thuc hien muc 2.5:
+2.5.1 Nhieu anh cho mot san pham, hien thi bang Bootstrap Carousel.
+2.5.2 CRUD danh muc; khong cho xoa danh muc dang co san pham.
+2.5.3 Danh sach san pham hien thi dang card, menu danh muc.
+2.5.4 Custom Tag Helper <price value="..."> hien thi gia VND.
+2.5.5 Custom Validation Attribute AllowedExtensions va MaxFileSize.
+2.5.6 Middleware ghi log method, path, status code, thoi gian; canh bao neu qua 500 ms.
+
+Cac hinh minh hoa:
+- Hinh 2.2: form them san pham va thong bao validation.
+- Hinh 2.3: danh sach san pham sau khi them.
+- Hinh 2.5: trang chi tiet san pham co anh.
+
+Ghi chu:
+- Du lieu san pham/danh muc dung Mock Repository Singleton trong RAM, chua dung SQL Server.
+- Anh upload duoc luu trong wwwroot/images.
+- Can cai .NET 10 SDK de build va chay.

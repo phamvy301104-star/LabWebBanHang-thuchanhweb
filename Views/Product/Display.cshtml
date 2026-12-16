@@ -1,0 +1,37 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+<div class="row g-4 align-items-start">
+    <div class="col-md-5">
+        <img src="@(Model.ImageUrl ?? "/images/no-image.svg")" alt="@Model.Name" class="img-fluid rounded border product-detail-image" />
+        @if (Model.ImageUrls.Count > 0)
+        {
+            <div id="productGallery" class="carousel slide mt-3" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    @for (var i = 0; i < Model.ImageUrls.Count; i++)
+                    {
+                        <div class="carousel-item @(i == 0 ? "active" : "")">
+                            <img src="@Model.ImageUrls[i]" class="d-block w-100 gallery-image" alt="Ảnh phụ @(i + 1)" />
+                        </div>
+                    }
+                </div>
+                @if (Model.ImageUrls.Count > 1)
+                {
+                    <button class="carousel-control-prev" type="button" data-bs-target="#productGallery" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span><span class="visually-hidden">Trước</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#productGallery" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span><span class="visually-hidden">Sau</span>
+                    </button>
+                }
+            </div>
+        }
+    </div>
+    <div class="col-md-7">
+        <h2>@Model.Name</h2>
+        <p class="fs-4"><price value="@Model.Price"></price></p>
+        <p>@Model.Description</p>
+        <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+    </div>
+</div>
