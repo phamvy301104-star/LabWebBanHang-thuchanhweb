@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+*.log
+ScaffoldingReadMe.txt
+
+# Ảnh upload khi chạy ứng dụng
+wwwroot/images/*
+!wwwroot/images/no-image.svg

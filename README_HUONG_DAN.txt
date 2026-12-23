@@ -1,73 +1,55 @@
-LAB2WEBBANHANG - BAI 2: ASP.NET CORE MVC CO BAN
+LAB2WEBBANHANG - HƯỚNG DẪN CHẠY (BÀI 3 + BÀI 4)
 
-PHAM VI THEO TAI LIEU BAN GUI
-- Khoi tao ASP.NET Core MVC tren .NET 10.
-- Program.cs, middleware pipeline va routing.
-- Model Product, Category va ProductFormViewModel voi Data Annotations.
-- Repository Pattern va Dependency Injection.
-- CRUD san pham: them, xem danh sach, xem chi tiet, sua, xoa.
-- Upload anh dai dien bang IFormFile.
-- Kiem tra duoi JPG/JPEG/PNG/WEBP, dung luong toi da 2 MB va chu ky file.
-- Dinh dang gia tien VND.
-- Form validation phia client va server.
-- Giao dien danh sach, form them/sua va trang chi tiet theo cac hinh minh hoa.
-
-YEU CAU MOI TRUONG
-- Windows 10/11
+YÊU CẦU
 - .NET 10 SDK
-- VS Code hoac Visual Studio 2026
-- Ket noi Internet de tai cac thu vien Bootstrap/jQuery tu CDN.
+- SQL Server Express (.\SQLEXPRESS). Đổi máy chủ khác tại ConnectionStrings trong appsettings.json.
+- Công cụ EF (nếu cần tạo migration): dotnet tool install --global dotnet-ef
+- Internet để tải Bootstrap/jQuery từ CDN.
+- Nếu Windows báo "An Application Control policy has blocked this file" (0x800711C7):
+  Smart App Control đang chặn file DLL tự build.
 
-CHAY BANG VS CODE
-1. Giai nen Lab2WebBanHang.zip.
-2. Mo VS Code -> File -> Open Folder -> chon thu muc Lab2WebBanHang.
-3. Mo Terminal -> New Terminal.
-4. Kiem tra SDK:
-   dotnet --version
-   Ket qua can la 10.0.x.
-5. Cai/restore package:
-   dotnet restore
-6. Build:
-   dotnet build
-7. Chay:
-   dotnet run --launch-profile http
-8. Mo trinh duyet:
-   http://localhost:5080
+CHẠY
+1. Mở terminal tại thư mục Lab2WebBanHang.
+2. Đặt mật khẩu admin mẫu (chỉ làm một lần trên mỗi máy):
+   dotnet user-secrets set "Seed:AdminPassword" "<mật khẩu của bạn>"
+   Mật khẩu cần tối thiểu 6 ký tự, có chữ hoa, chữ thường và chữ số.
+3. dotnet run --launch-profile http
+4. Mở http://localhost:5080
+Ứng dụng tự chạy migration và tạo vai trò khi khởi động.
 
-CHAY BANG VISUAL STUDIO
-1. Mo file Lab2WebBanHang.csproj.
-2. Cho restore va build.
-3. Chon profile http, nhan Ctrl+F5 hoac F5.
-4. Neu Visual Studio khong tu mo trinh duyet, vao http://localhost:5080.
+TÀI KHOẢN
+- Admin: admin@webbanhang.com, mật khẩu là giá trị Seed:AdminPassword (chỉ tạo ở môi trường Development).
+- Khách: tự đăng ký, được gán vai trò Customer.
+- Nhân viên: Admin đổi vai trò của một tài khoản thành Employee tại Quản trị > Quản lý người dùng.
 
-KIEM THU THEO HINH 2.2, 2.3, 2.5
-1. Mo /Product.
-   Danh sach ban dau gom Laptop Dell Inspiron, iPhone 16, Tai nghe Bluetooth.
-2. Bam '+ Them san pham'.
-3. De trong Ten san pham -> bam Luu.
-   Ket qua mong doi: 'Vui long nhap ten san pham'.
-4. Nhap:
-   Ten san pham: Bàn phím cơ AKKO
-   Giá: 1250000
-   Mô tả: Bàn phím cơ, đèn nền RGB
-   Danh mục: Laptop (hoac danh muc phu hop trong dropdown)
-   Anh: chon JPG/JPEG/PNG/WEBP neu co.
-5. Bam Luu.
-   Ket qua: danh sach co them Bàn phím cơ AKKO va thong bao them thanh cong.
-6. Bam Xem.
-   Ket qua: trang chi tiet hien ten, gia, mo ta va anh da upload.
-7. Thu Sua va Xoa de kiem tra CRUD.
-8. Mo menu Danh muc de them/sua/xoa danh muc. Thu xoa danh muc dang co san pham: he thong phai tu choi.
-9. Thu chon nhieu anh phu; trang chi tiet se hien thi carousel.
-10. Xem Output/Terminal de thay log request va canh bao neu request vuot 500 ms.
-8. Thu upload file .txt hoac anh lon hon 2 MB.
-   Ket qua: hien thong bao loi, khong luu file.
+PHÂN QUYỀN
+Chức năng                                   Khách  Customer  Employee  Admin
+Xem, lọc, chi tiết sản phẩm                   x       x         x        x
+Đăng ký, đăng nhập, quên mật khẩu             x
+Quản lý tài khoản                                     x         x        x
+Đơn hàng (trang giữ chỗ, làm ở Bài 5)                           x        x
+Sản phẩm, thùng rác, danh mục, người dùng                                x
 
-LUU Y DUNG THEO BAI THUC HANH
-- Repository dang la Mock Data Singleton, du lieu nam trong RAM.
-- Khi tat va mo lai ung dung, san pham vua them/sua/xoa se tro ve du lieu mau.
-- Day la hanh vi tai lieu quy dinh o muc 2.3.6; chua phai bai co SQL Server.
-- Anh upload duoc luu tai wwwroot/images.
-- MapStaticAssets() phuc vu file tinh co san luc build; UseStaticFiles() phuc vu ca anh upload phat sinh khi chay.
-- Neu may bao khong tim thay SDK 10.0, can cai .NET 10 SDK truoc.
-- Neu loi HTTPS certificate, chay: dotnet dev-certs https --trust
+EMAIL (XÁC NHẬN TÀI KHOẢN, ĐẶT LẠI MẬT KHẨU)
+Chưa cấu hình SMTP: khi chạy Development, trang "Xác nhận đăng ký" có sẵn link xác nhận;
+các email khác (đặt lại mật khẩu, đổi email) được ghi ra cửa sổ console.
+Gửi email thật:
+   dotnet user-secrets set "Smtp:Host" "smtp.gmail.com"
+   dotnet user-secrets set "Smtp:Username" "<gmail>"
+   dotnet user-secrets set "Smtp:Password" "<App Password>"
+   dotnet user-secrets set "Smtp:FromEmail" "<gmail>"
+
+ĐĂNG NHẬP GOOGLE (tùy chọn, nút chỉ hiện khi đã cấu hình)
+   dotnet user-secrets set "Authentication:Google:ClientId" "..."
+   dotnet user-secrets set "Authentication:Google:ClientSecret" "..."
+Redirect URI khai báo trên Google Cloud: http://localhost:5080/signin-google
+
+KỊCH BẢN KIỂM THỬ
+1. Đăng ký tài khoản mới, bấm link xác nhận, đăng nhập.
+2. Dùng tài khoản đó mở /Admin/Product: bị từ chối.
+3. Đăng nhập admin, thêm sản phẩm kèm ảnh đại diện và nhiều ảnh phụ.
+4. Tìm theo tên, lọc theo danh mục, chuyển trang (8 sản phẩm/trang).
+5. Xóa sản phẩm, vào Thùng rác để khôi phục hoặc xóa vĩnh viễn.
+6. Xóa danh mục đang có sản phẩm: bị chặn.
+7. Mở form sửa một sản phẩm ở hai tab, lưu tab 1 rồi tab 2: tab 2 báo dữ liệu đã bị thay đổi.
+8. Admin khóa tài khoản khách: khách bị đăng xuất và không đăng nhập lại được.

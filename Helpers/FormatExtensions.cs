@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Lab2WebBanHang.Helpers;
+namespace WebBanHang.Helpers;
 
 public static class FormatExtensions
 {

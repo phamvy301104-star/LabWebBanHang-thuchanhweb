@@ -1,0 +1,37 @@
+@model WebBanHang.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="row">
+    <div class="col-md-5">
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" class="img-fluid rounded border product-detail-image" alt="@Model.Name" />
+        }
+        else
+        {
+            <img src="~/images/no-image.svg" class="img-fluid rounded border product-detail-image" alt="Chưa có ảnh" />
+        }
+        @if (Model.Images.Count > 0)
+        {
+            <div class="row row-cols-3 g-2 mt-2">
+                @foreach (var image in Model.Images)
+                {
+                    <div class="col">
+                        <a href="@image.Url" target="_blank">
+                            <img src="@image.Url" class="img-thumbnail" alt="Ảnh phụ của @Model.Name" />
+                        </a>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+    <div class="col-md-7">
+        <h2>@Model.Name</h2>
+        <p class="text-muted">Danh mục: @Model.Category?.Name</p>
+        <p class="fs-4"><price value="@Model.Price" /></p>
+        <p>@Model.Description</p>
+        <a class="btn btn-secondary" asp-action="Index">Quay lại</a>
+    </div>
+</div>

@@ -1,0 +1,17 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model WebBanHang.Models.ApplicationUser
+@{
+    ViewData["Title"] = "Phân quyền người dùng";
+}
+
+<h2>Phân quyền: @Model.Email</h2>
+
+<form asp-action="Roles" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <div class="mb-3">
+        <label class="form-label" for="role">Vai trò</label>
+        <select id="role" name="role" class="form-select w-auto" asp-items="ViewBag.Roles"></select>
+    </div>
+    <button type="submit" class="btn btn-primary">Lưu</button>
+    <a class="btn btn-secondary" asp-action="Index">Quay lại</a>
+</form>

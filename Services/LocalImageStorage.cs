@@ -1,4 +1,4 @@
-namespace Lab2WebBanHang.Services;
+namespace WebBanHang.Services;
 
 public class LocalImageStorage(IWebHostEnvironment env) : IImageStorage
 {
@@ -45,6 +45,15 @@ public class LocalImageStorage(IWebHostEnvironment env) : IImageStorage
         await file.CopyToAsync(stream);
 
         return $"/images/{fileName}";
+    }
+
+    public void Delete(string? url)
+    {
+        if (string.IsNullOrWhiteSpace(url)) return;
+
+        var path = Path.Combine(env.WebRootPath, url.TrimStart('/'));
+        if (File.Exists(path))
+            File.Delete(path);
     }
 
     private static bool HasImageSignature(IFormFile file, string extension)

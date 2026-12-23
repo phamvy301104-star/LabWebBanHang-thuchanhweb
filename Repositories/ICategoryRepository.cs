@@ -1,11 +1,12 @@
-using Lab2WebBanHang.Models;
+using WebBanHang.Models;
 
-namespace Lab2WebBanHang.Repositories;
+namespace WebBanHang.Repositories;
 
 public interface ICategoryRepository
 {
     Task<IEnumerable<Category>> GetAllAsync();
     Task<Category?> GetByIdAsync(int id);
+    Task<bool> HasProductsAsync(int id);
     Task AddAsync(Category category);
     Task UpdateAsync(Category category);
     Task DeleteAsync(int id);

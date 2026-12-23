@@ -1,0 +1,72 @@
+@model ProductListViewModel
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h2 class="mb-0">Danh sách sản phẩm</h2>
+    <div class="d-flex gap-2">
+        <a asp-action="Trash" class="btn btn-outline-warning">Thùng rác</a>
+        <a asp-controller="Category" asp-action="Index" class="btn btn-outline-secondary">Quản lý danh mục</a>
+        <a asp-action="Add" class="btn btn-primary">+ Thêm sản phẩm</a>
+    </div>
+</div>
+<form method="get" class="row g-2 align-items-end mb-3">
+    <div class="col-md-5">
+        <label class="form-label" for="keyword">Tìm theo tên</label>
+        <input type="text" id="keyword" name="keyword" value="@Model.Keyword" class="form-control" placeholder="Nhập tên sản phẩm..." />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label" for="categoryId">Danh mục</label>
+        <select id="categoryId" name="categoryId" asp-items="ViewBag.Categories" class="form-select">
+            <option value="">-- Tất cả danh mục --</option>
+        </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Tìm</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Xóa lọc</a>
+    </div>
+</form>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+@foreach (var item in Model.Items)
+{
+    <div class="col">
+        <div class="card h-100 product-card">
+            <img src="@(item.ImageUrl ?? "/images/no-image.svg")" class="card-img-top product-card-image" alt="@item.Name" />
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">@item.Name</h5>
+                <p class="small text-muted mb-1">Danh mục: @(item.Category?.Name ?? "Chưa phân loại")</p>
+                <price value="@item.Price"></price>
+                <p class="card-text text-muted mt-2 flex-grow-1">@(item.Description ?? "Chưa có mô tả")</p>
+                <div class="d-flex flex-wrap gap-1">
+                    <a asp-action="Display" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Xem</a>
+                    <a asp-action="Update" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Sửa</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Xóa</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+</div>
+@if (Model.Items.Count() == 0)
+{
+    <p class="text-muted mt-3">Không tìm thấy sản phẩm phù hợp.</p>
+}
+@if (Model.TotalPages > 1)
+{
+    <nav class="mt-4" aria-label="Phân trang">
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page - 1)" asp-route-keyword="@Model.Keyword" asp-route-categoryId="@Model.CategoryId">Trước</a>
+            </li>
+            @for (var p = 1; p <= Model.TotalPages; p++)
+            {
+                <li class="page-item @(p == Model.Page ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@p" asp-route-keyword="@Model.Keyword" asp-route-categoryId="@Model.CategoryId">@p</a>
+                </li>
+            }
+            <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page + 1)" asp-route-keyword="@Model.Keyword" asp-route-categoryId="@Model.CategoryId">Sau</a>
+            </li>
+        </ul>
+    </nav>
+}

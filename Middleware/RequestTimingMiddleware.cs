@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace Lab2WebBanHang.Middleware;
+namespace WebBanHang.Middleware;
 
 public class RequestTimingMiddleware(
     RequestDelegate next,

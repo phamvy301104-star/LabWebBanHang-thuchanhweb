@@ -1,8 +1,9 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Lab2WebBanHang.Models;
+namespace WebBanHang.Models;
 
-public class Product
+public class Product : IAuditable
 {
     public int Id { get; set; }
 
@@ -24,5 +25,13 @@ public class Product
     [Display(Name = "Danh mục")]
     public int CategoryId { get; set; }
     public Category? Category { get; set; }
-    public List<string> ImageUrls { get; set; } = [];
+    public List<ProductImage> Images { get; set; } = [];
+
+    public bool IsDeleted { get; set; }
+
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
+
+    [Timestamp]
+    public byte[] RowVersion { get; set; } = [];
 }

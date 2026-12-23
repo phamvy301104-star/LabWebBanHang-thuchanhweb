@@ -1,0 +1,63 @@
+@page
+@using Microsoft.AspNetCore.Http.Features
+@model TwoFactorAuthenticationModel
+@{
+    ViewData["Title"] = "Xác thực hai yếu tố";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+
+<partial name="_StatusMessage" for="StatusMessage" />
+<h3>@ViewData["Title"]</h3>
+@{
+    var consentFeature = HttpContext.Features.Get<ITrackingConsentFeature>();
+    @if (consentFeature?.CanTrack ?? true)
+    {
+        @if (Model.Is2faEnabled)
+        {
+            if (Model.RecoveryCodesLeft == 0)
+            {
+                <div class="alert alert-danger">
+                    <strong>Bạn không còn mã khôi phục nào.</strong>
+                    <p>Bạn cần <a asp-page="./GenerateRecoveryCodes">tạo bộ mã khôi phục mới</a>.</p>
+                </div>
+            }
+            else if (Model.RecoveryCodesLeft <= 3)
+            {
+                <div class="alert alert-warning">
+                    <strong>Bạn còn @Model.RecoveryCodesLeft mã khôi phục.</strong>
+                    <p>Nên <a asp-page="./GenerateRecoveryCodes">tạo bộ mã khôi phục mới</a>.</p>
+                </div>
+            }
+            if (Model.IsMachineRemembered)
+            {
+                <form method="post" style="display: inline-block">
+                    <button type="submit" class="btn btn-primary">Quên trình duyệt này</button>
+                </form>
+            }
+            <a asp-page="./Disable2fa" class="btn btn-primary">Tắt xác thực hai yếu tố</a>
+            <a asp-page="./GenerateRecoveryCodes" class="btn btn-primary">Tạo lại mã khôi phục</a>
+        }
+
+        <h4>Ứng dụng xác thực</h4>
+        @if (!Model.HasAuthenticator)
+        {
+            <a id="enable-authenticator" asp-page="./EnableAuthenticator" class="btn btn-primary">Thêm ứng dụng xác thực</a>
+        }
+        else
+        {
+            <a id="enable-authenticator" asp-page="./EnableAuthenticator" class="btn btn-primary">Cài đặt ứng dụng xác thực</a>
+            <a id="reset-authenticator" asp-page="./ResetAuthenticator" class="btn btn-primary">Đặt lại ứng dụng xác thực</a>
+        }
+    }
+    else
+    {
+        <div class="alert alert-danger">
+            <strong>Chính sách quyền riêng tư và cookie chưa được chấp nhận.</strong>
+            <p>Bạn cần chấp nhận chính sách trước khi bật xác thực hai yếu tố.</p>
+        </div>
+    }
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

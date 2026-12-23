@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
-using Lab2WebBanHang.Validation;
+using WebBanHang.Validation;
 
-namespace Lab2WebBanHang.Models;
+namespace WebBanHang.Models;
 
 public class ProductFormViewModel
 {
@@ -31,4 +31,6 @@ public class ProductFormViewModel
 
     [Display(Name = "Ảnh phụ")]
     public List<IFormFile> ImageFiles { get; set; } = [];
+
+    public byte[] RowVersion { get; set; } = [];
 }

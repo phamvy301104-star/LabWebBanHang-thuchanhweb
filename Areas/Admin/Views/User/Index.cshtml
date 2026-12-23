@@ -1,0 +1,46 @@
+@model IEnumerable<WebBanHang.Models.UserListItemViewModel>
+@{
+    ViewData["Title"] = "Quản lý người dùng";
+}
+
+<h2>Quản lý người dùng</h2>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Vai trò</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.User.FullName</td>
+                <td>@item.User.Email</td>
+                <td>@string.Join(", ", item.Roles)</td>
+                <td>
+                    @if (item.IsLocked)
+                    {
+                        <span class="badge bg-danger">Đã khóa</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Hoạt động</span>
+                    }
+                </td>
+                <td class="d-flex gap-2">
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Roles" asp-route-id="@item.User.Id">Phân quyền</a>
+                    <form asp-action="ToggleLock" asp-route-id="@item.User.Id" method="post">
+                        <button type="submit" class="btn btn-sm @(item.IsLocked ? "btn-success" : "btn-warning")">
+                            @(item.IsLocked ? "Mở khóa" : "Khóa")
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

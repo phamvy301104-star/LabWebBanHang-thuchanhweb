@@ -1,0 +1,16 @@
+@page
+@model ResetAuthenticatorModel
+@{
+    ViewData["Title"] = "Đặt lại ứng dụng xác thực";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+
+<partial name="_StatusMessage" for="StatusMessage" />
+<h3>@ViewData["Title"]</h3>
+<div class="alert alert-warning" role="alert">
+    <p><strong>Sau khi đặt lại, ứng dụng xác thực sẽ không hoạt động cho đến khi bạn cài đặt lại.</strong></p>
+    <p>Xác thực hai yếu tố bị tắt cho đến khi bạn xác minh lại ứng dụng.</p>
+</div>
+<form id="reset-authenticator-form" method="post">
+    <button id="reset-authenticator-button" class="btn btn-danger" type="submit">Đặt lại khóa xác thực</button>
+</form>

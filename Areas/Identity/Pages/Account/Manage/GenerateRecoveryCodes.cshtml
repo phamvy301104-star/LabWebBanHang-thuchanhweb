@@ -1,0 +1,17 @@
+@page
+@model GenerateRecoveryCodesModel
+@{
+    ViewData["Title"] = "Tạo mã khôi phục";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+
+<partial name="_StatusMessage" for="StatusMessage" />
+<h3>@ViewData["Title"]</h3>
+<div class="alert alert-warning" role="alert">
+    <p><strong>Lưu các mã này ở nơi an toàn.</strong></p>
+    <p>Nếu mất thiết bị và không có mã khôi phục, bạn sẽ không truy cập được tài khoản.</p>
+    <p>Tạo mã mới không đổi khóa trong ứng dụng xác thực. Muốn đổi khóa, hãy <a asp-page="./ResetAuthenticator">đặt lại ứng dụng xác thực</a>.</p>
+</div>
+<form method="post">
+    <button class="btn btn-danger" type="submit">Tạo mã khôi phục</button>
+</form>

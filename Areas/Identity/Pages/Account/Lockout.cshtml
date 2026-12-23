@@ -1,0 +1,11 @@
+@page
+@model LockoutModel
+@{
+    ViewData["Title"] = "Tài khoản bị khóa";
+}
+
+<header>
+    <h1 class="text-danger">@ViewData["Title"]</h1>
+    <p class="text-danger">Tài khoản này đã bị khóa. Vui lòng thử lại sau hoặc liên hệ quản trị viên.</p>
+    <a class="btn btn-primary" asp-area="" asp-controller="Home" asp-action="Index">Về trang chủ</a>
+</header>

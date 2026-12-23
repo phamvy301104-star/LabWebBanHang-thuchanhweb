@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Lab2WebBanHang.Validation;
+namespace WebBanHang.Validation;
 
 [AttributeUsage(AttributeTargets.Property)]
 public sealed class AllowedExtensionsAttribute(params string[] extensions) : ValidationAttribute

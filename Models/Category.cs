@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Lab2WebBanHang.Models;
+namespace WebBanHang.Models;
 
-public class Category
+public class Category : IAuditable
 {
     public int Id { get; set; }
 
@@ -10,4 +10,9 @@ public class Category
     [StringLength(50)]
     [Display(Name = "Tên danh mục")]
     public string Name { get; set; } = string.Empty;
+
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
+
+    public List<Product> Products { get; set; } = [];
 }

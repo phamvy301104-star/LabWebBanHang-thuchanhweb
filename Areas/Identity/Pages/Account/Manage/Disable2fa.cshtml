@@ -1,0 +1,16 @@
+@page
+@model Disable2faModel
+@{
+    ViewData["Title"] = "Tắt xác thực hai yếu tố";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+
+<partial name="_StatusMessage" for="StatusMessage" />
+<h3>@ViewData["Title"]</h3>
+<div class="alert alert-warning" role="alert">
+    <p><strong>Thao tác này chỉ tắt xác thực hai yếu tố.</strong></p>
+    <p>Khóa trong ứng dụng xác thực không đổi. Muốn đổi khóa, hãy <a asp-page="./ResetAuthenticator">đặt lại ứng dụng xác thực</a>.</p>
+</div>
+<form method="post">
+    <button class="btn btn-danger" type="submit">Tắt xác thực hai yếu tố</button>
+</form>
